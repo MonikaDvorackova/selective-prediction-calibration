@@ -2,6 +2,8 @@ import math
 def evaluate(y,p,thresholds=(0,.25,.5,.75,1)):
     if len(y)!=len(p) or not y:raise ValueError('equal non-empty inputs required')
     if any(not 0<=x<=1 for x in p):raise ValueError('probabilities must be in [0,1]')
+    if any(v not in (0,1) for v in y): raise ValueError('binary labels required')
+    if any(not 0 <= t <= 1 for t in thresholds): raise ValueError('thresholds must be in [0,1]')
     brier=sum((a-b)**2 for a,b in zip(y,p))/len(y);ece=0.0
     bins=10
     for k in range(bins):
